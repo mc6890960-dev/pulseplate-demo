@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PulsePlate — Fitness Tracker, BMR Calculator &amp; Meal Plan Demo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="demo-strip">
+      <strong>Interactive Multi-Page Demo:</strong> Explore BMR tracking, meal swaps, gear bundles &amp; coach check-ins — everything stays synced in your browser.
+    </div>
+
+    <header class="navbar">
+      <div class="container nav-inner">
+        <a href="index.html" class="brand" aria-label="PulsePlate Home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-7 4 14 3-7h4" /></svg>
+          </span>
+          PulsePlate
+        </a>
+
+        <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+          <a href="index.html" class="active">Home</a>
+          <a href="tracker.html">Tracker</a>
+          <a href="meal-plans.html">Meal Plans</a>
+          <a href="progress.html">Progress</a>
+          <a href="programs.html">Programs &amp; Pricing</a>
+          <a href="coach.html">Coach View</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button type="button" class="btn btn-ghost btn-sm cart-btn" data-open-cart aria-label="Open bag">
+            Bag <span class="cart-count" data-cart-count>0</span>
+          </button>
+          <a href="login.html" class="btn btn-ghost btn-sm" id="navAuthBtn">Log In</a>
+          <a href="tracker.html" class="btn btn-primary btn-sm">Open Tracker</a>
+          <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu" aria-expanded="false">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero with Fitness Photography + Live Synced Overlay + Floating BMR Card -->
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="reveal in-view">
+            <div class="eyebrow">
+              <span class="eyebrow-dot"></span>
+              Fitness Tracking • BMR Engine • Meal Plans
+            </div>
+            <h1>
+              Track every rep.<br />
+              <span class="hl">Fuel every goal.</span>
+            </h1>
+            <p class="hero-sub">
+              The modern fitness tracker, BMR &amp; macro calculator, and adaptive meal plan platform—paired with curated nutrition gear for members and coaches.
+            </p>
+            <div class="hero-ctas">
+              <a href="#bmr-calculator" class="btn btn-primary">Calculate My BMR</a>
+              <a href="meal-plans.html" class="btn btn-ghost">Explore Meal Plans</a>
+            </div>
+            <div class="hero-metrics">
+              <div class="hero-metric"><strong>250+</strong><span>Macro-calibrated recipes</span></div>
+              <div class="hero-metric"><strong>2 Formulas</strong><span>Mifflin &amp; Katch-McArdle</span></div>
+              <div class="hero-metric"><strong>94%</strong><span>Avg. weekly adherence</span></div>
+            </div>
+          </div>
+
+          <div class="hero-visual-stack reveal reveal-delay-1 in-view">
+            <div class="float-card">
+              <div class="float-card-icon">🔥</div>
+              <div>
+                <strong id="heroFloatBmr">1,753 kcal/day</strong>
+                <span>Resting BMR • Synced live</span>
+              </div>
+            </div>
+
+            <div class="hero-photo-frame">
+              <img src="assets/pulseplate-hero.jpg" alt="Athlete training in a sunlit minimalist gym" />
+              <div class="hero-photo-scrim"></div>
+              <div class="hero-overlay-card">
+                <div class="hero-overlay-ring">
+                  <svg viewBox="0 0 120 120" width="78" height="78" aria-hidden="true">
+                    <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="11" />
+                    <circle id="heroCalRing" cx="60" cy="60" r="50" fill="none" stroke="#C4F266" stroke-width="11" stroke-linecap="round" transform="rotate(-90 60 60)" stroke-dasharray="314.16" stroke-dashoffset="78" style="transition:stroke-dashoffset 0.7s cubic-bezier(0.22,1,0.36,1)" />
+                  </svg>
+                  <div class="ring-center">
+                    <strong id="heroCalValue">1,550</strong>
+                    <span id="heroCalTarget">of 2,000</span>
+                  </div>
+                </div>
+                <div class="hero-overlay-macros">
+                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2px">
+                    <strong style="font-size:13px" id="heroGoalLabel">Fat Loss Plan</strong>
+                    <span style="font-size:11px; color:var(--lime); font-weight:700" id="heroBurnValue">480 kcal burned</span>
+                  </div>
+                  <div>
+                    <label><span>Protein</span><strong id="heroProteinText">125 / 175g</strong></label>
+                    <div class="bar-track" style="height:6px"><div class="bar-fill" id="heroProteinBar" style="width:71%; background:#10b981"></div></div>
+                  </div>
+                  <div>
+                    <label><span>Carbs</span><strong id="heroCarbsText">147 / 175g</strong></label>
+                    <div class="bar-track" style="height:6px"><div class="bar-fill" id="heroCarbsBar" style="width:84%; background:#f59e0b"></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Animated Marquee Strip -->
+      <div class="marquee-band" aria-hidden="true">
+        <div class="marquee-track">
+          <span>BMR &amp; TDEE Tracking</span>
+          <span>Personalized Macros</span>
+          <span>7-Day Meal Builder</span>
+          <span>Auto Grocery Lists</span>
+          <span>Workout &amp; PR Logs</span>
+          <span>Coach Check-Ins</span>
+          <span>Smart Nutrition Gear</span>
+          <span>BMR &amp; TDEE Tracking</span>
+          <span>Personalized Macros</span>
+          <span>7-Day Meal Builder</span>
+          <span>Auto Grocery Lists</span>
+          <span>Workout &amp; PR Logs</span>
+          <span>Coach Check-Ins</span>
+          <span>Smart Nutrition Gear</span>
+        </div>
+      </div>
+
+      <!-- Dedicated BMR & Metabolic Tracking Calculator -->
+      <section class="section" id="bmr-calculator">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="section-tag">Live Metabolic Engine</span>
+            <h2>BMR &amp; Daily Calorie Tracking Calculator</h2>
+            <p>Find your exact Basal Metabolic Rate (BMR), Thermic Effect of Food (TEF), and Total Daily Energy Expenditure (TDEE) — then save readings straight to your tracker.</p>
+          </div>
+
+          <div class="bmr-shell reveal reveal-delay-1">
+            <div>
+              <div class="bmr-controls-top">
+                <strong style="font-family:var(--font-display); font-size:17px">Your Biometrics</strong>
+                <div style="display:flex; gap:8px; flex-wrap:wrap">
+                  <div class="unit-toggle" role="group" aria-label="Measurement units">
+                    <button type="button" class="active" data-unit="metric">Metric (kg/cm)</button>
+                    <button type="button" data-unit="imperial">Imperial (lbs/in)</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="calc-grid">
+                <div class="field">
+                  <label for="bmrWeight" id="bmrWeightLabel">Weight (kg)</label>
+                  <input type="number" id="bmrWeight" step="0.5" min="35" max="450" />
+                </div>
+                <div class="field">
+                  <label for="bmrHeight" id="bmrHeightLabel">Height (cm)</label>
+                  <input type="number" id="bmrHeight" step="0.5" min="48" max="240" />
+                </div>
+                <div class="field">
+                  <label for="bmrAge">Age (years)</label>
+                  <input type="number" id="bmrAge" min="14" max="95" />
+                </div>
+                <div class="field">
+                  <label for="bmrSex">Biological Sex</label>
+                  <select id="bmrSex">
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="bmrActivity">Activity Level</label>
+                  <select id="bmrActivity">
+                    <option value="1.2">Sedentary (desk job)</option>
+                    <option value="1.375">Light (1–3 workouts/wk)</option>
+                    <option value="1.55">Moderate (3–5 workouts/wk)</option>
+                    <option value="1.725">High (6–7 workouts/wk)</option>
+                    <option value="1.9">Athlete (2× daily)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="bmrGoal">Target Goal</label>
+                  <select id="bmrGoal">
+                    <option value="cut">Fat Loss (−450 kcal)</option>
+                    <option value="maintain">Maintain / Recomp</option>
+                    <option value="bulk">Lean Bulk (+350 kcal)</option>
+                    <option value="veg">High-Protein Veg</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="bmrFormula">BMR Formula</label>
+                  <select id="bmrFormula">
+                    <option value="mifflin">Mifflin-St Jeor (Standard)</option>
+                    <option value="katch">Katch-McArdle (Uses Body Fat %)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="bmrBodyFat">Body Fat % (optional)</label>
+                  <input type="number" id="bmrBodyFat" step="0.1" min="4" max="55" placeholder="18.9" />
+                </div>
+              </div>
+
+              <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:6px">
+                <button type="button" class="btn btn-primary btn-sm" id="saveBmrSnapshotBtn">Save BMR Snapshot to Tracker</button>
+                <a href="tracker.html#bmr-history" class="btn btn-ghost btn-sm">View BMR History →</a>
+              </div>
+            </div>
+
+            <div class="bmr-result-panel">
+              <div class="bmr-hero-readout">
+                <div class="bmr-ring-box">
+                  <svg viewBox="0 0 120 120" width="128" height="128" aria-hidden="true">
+                    <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="10" />
+                    <circle id="bmrRingArc" cx="60" cy="60" r="50" fill="none" stroke="#C4F266" stroke-width="10" stroke-linecap="round" transform="rotate(-90 60 60)" stroke-dasharray="314.16" stroke-dashoffset="110" style="transition:stroke-dashoffset 0.55s cubic-bezier(0.22,1,0.36,1)" />
+                  </svg>
+                  <div class="ring-center">
+                    <strong id="bmrValue">1,753</strong>
+                    <span>BMR kcal</span>
+                  </div>
+                </div>
+                <div>
+                  <div class="hc-label" id="bmrFormulaUsed">Mifflin-St Jeor</div>
+                  <strong style="font-size:24px; font-family:var(--font-display); display:block; margin:4px 0" id="bmrTdeeValue">2,717 kcal TDEE</strong>
+                  <p style="font-size:13px; color:rgba(255,255,255,0.72)" id="bmrSubtext">Resting burn covers ~65% of your total daily energy output.</p>
+                </div>
+              </div>
+
+              <div class="bmr-meta-grid">
+                <div class="bmr-stat"><small>Goal Daily Intake</small><strong id="bmrGoalKcal" style="color:var(--lime)">2,270 kcal</strong></div>
+                <div class="bmr-stat"><small>Daily Protein Target</small><strong id="bmrProtein">199 g</strong></div>
+                <div class="bmr-stat"><small>Activity / NEAT</small><strong id="bmrActivityBurn">692 kcal</strong></div>
+                <div class="bmr-stat"><small>Digestion (TEF 10%)</small><strong id="bmrTef">272 kcal</strong></div>
+              </div>
+
+              <div>
+                <div style="display:flex; justify-content:space-between; font-size:12px; color:rgba(255,255,255,0.72)">
+                  <span>Daily Energy Breakdown</span>
+                  <span id="bmrLbmBadge">Lean Mass: —</span>
+                </div>
+                <div class="bmr-stack-bar">
+                  <div id="bmrBarBase" style="width:64%; background:#10b981"></div>
+                  <div id="bmrBarActivity" style="width:26%; background:#c4f266"></div>
+                  <div id="bmrBarTef" style="width:10%; background:#38bdf8"></div>
+                </div>
+                <div class="bmr-legend">
+                  <span><i style="background:#10b981"></i>Resting BMR</span>
+                  <span><i style="background:#c4f266"></i>Exercise &amp; NEAT</span>
+                  <span><i style="background:#38bdf8"></i>Thermic Effect</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Editorial Visual Showcase -->
+      <section class="section section-alt">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="section-tag">Training Meets Nutrition</span>
+            <h2>Designed to feel effortless every single day</h2>
+          </div>
+          <div class="showcase-grid">
+            <article class="showcase-card reveal">
+              <img src="assets/pulseplate-meals.jpg" alt="Overhead shot of four colorful high-protein meal prep bowls" />
+              <div class="showcase-caption">
+                <span>7-Day Meal Engine</span>
+                <h3>Chef-inspired macros, zero guesswork</h3>
+                <p>Swap breakfast, lunch, dinner, or snacks in one tap and automatically build a checkable weekly grocery list.</p>
+                <a href="meal-plans.html" class="btn btn-lime btn-sm">Open Meal Planner →</a>
+              </div>
+            </article>
+            <article class="showcase-card reveal reveal-delay-1">
+              <img src="assets/pulseplate-gear.jpg" alt="Smart fitness watch, body composition scale, and glass meal prep containers" />
+              <div class="showcase-caption">
+                <span>Connected Ecosystem</span>
+                <h3>Body metrics, workouts &amp; smart gear in sync</h3>
+                <p>Track weight, body fat %, lift volume, and BMR changes over time so every plan adapts to real progress.</p>
+                <a href="progress.html" class="btn btn-lime btn-sm">View Progress Charts →</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Product Placement Storefront -->
+      <section class="section" id="shop">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="section-tag">Product Placement • Gear &amp; Fuel</span>
+            <h2>Essentials paired with your plan</h2>
+            <p>A built-in commerce revenue stream: seamlessly place supplements, smart scales, shakers, and prep containers right beside member meal plans.</p>
+          </div>
+          <div class="product-grid" id="productGrid"></div>
+        </div>
+      </section>
+
+      <!-- Explore All Demo Pages Hub -->
+      <section class="section section-alt">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="section-tag">Explore All Demo Pages</span>
+            <h2>Complete multi-page fitness website</h2>
+          </div>
+          <div class="hub-grid">
+            <a href="tracker.html" class="hub-card reveal">
+              <div><div class="hub-icon">⚡</div><h3>Fitness Tracker</h3><p>Macro bars, weekly activity streak, preset &amp; custom workouts, hydration, and BMR snapshot history.</p></div>
+              <span class="hub-link">Open tracker.html →</span>
+            </a>
+            <a href="meal-plans.html" class="hub-card reveal reveal-delay-1">
+              <div><div class="hub-icon">🥗</div><h3>7-Day Meal Plan Builder</h3><p>Goal filters, one-tap swaps, eaten checkmarks, ingredients, and weekly grocery generator.</p></div>
+              <span class="hub-link">Open meal-plans.html →</span>
+            </a>
+            <a href="progress.html" class="hub-card reveal reveal-delay-2">
+              <div><div class="hub-icon">📈</div><h3>Progress &amp; Metrics</h3><p>Weight, body fat %, lift volume trend charts, check-in history &amp; Personal Records (PRs).</p></div>
+              <span class="hub-link">Open progress.html →</span>
+            </a>
+            <a href="programs.html" class="hub-card reveal">
+              <div><div class="hub-icon">💳</div><h3>Programs &amp; Pricing</h3><p>Curated transformation plans, monthly/annual billing toggle, feature matrix &amp; demo checkout.</p></div>
+              <span class="hub-link">Open programs.html →</span>
+            </a>
+            <a href="coach.html" class="hub-card reveal reveal-delay-1">
+              <div><div class="hub-icon">🧑‍🏫</div><h3>Coach &amp; Studio View</h3><p>Client roster search, adherence scores, coaching notes modal &amp; weekly check-in nudges.</p></div>
+              <span class="hub-link">Open coach.html →</span>
+            </a>
+            <a href="login.html" class="hub-card reveal reveal-delay-2">
+              <div><div class="hub-icon">🔐</div><h3>Login &amp; Onboarding</h3><p>Split-screen auth preview with starting goal picker mirroring Supabase Auth.</p></div>
+              <span class="hub-link">Open login.html →</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Curated Meal Programs -->
+      <section class="section" id="programs">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="section-tag">Curated Programs</span>
+            <h2>Meal plans built around real life</h2>
+          </div>
+          <div class="programs-grid" id="programsGrid"></div>
+        </div>
+      </section>
+
+      <!-- Testimonials -->
+      <section class="section section-alt">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="section-tag">Demo Social Proof</span>
+            <h2>Built for consistency, not crash diets</h2>
+          </div>
+          <div class="quote-grid" id="quoteGrid"></div>
+          <div style="text-align:center; margin-top:34px">
+            <a href="programs.html#pricing" class="btn btn-primary">Compare Pricing &amp; Start Free Trial →</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="section" id="faq">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="section-tag">FAQ</span>
+            <h2>Frequently asked questions</h2>
+          </div>
+          <div class="faq-list" id="faqList"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <a href="index.html" class="brand" style="color:#fff; margin-bottom:12px; display:inline-flex">
+              <span class="brand-mark" style="background:rgba(255,255,255,0.1)">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-7 4 14 3-7h4" /></svg>
+              </span>
+              PulsePlate
+            </a>
+            <p style="font-size:13.5px; color:rgba(255,255,255,0.65); max-width:290px">Interactive multi-page demo for a fitness tracker, BMR calculator &amp; meal plan business.</p>
+          </div>
+          <div>
+            <h4>Workspace</h4>
+            <ul>
+              <li><a href="tracker.html">Fitness Tracker</a></li>
+              <li><a href="meal-plans.html">Meal Plan Builder</a></li>
+              <li><a href="progress.html">Progress &amp; Metrics</a></li>
+              <li><a href="coach.html">Coach View</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Explore</h4>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="#bmr-calculator">BMR Calculator</a></li>
+              <li><a href="#shop">Gear &amp; Fuel Shop</a></li>
+              <li><a href="programs.html">Programs &amp; Pricing</a></li>
+              <li><a href="login.html">Member Login</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Weekly Recipe Drops</h4>
+            <p style="font-size:13px; color:rgba(255,255,255,0.62)">Preview newsletter signup (demo only).</p>
+            <form class="newsletter-form" id="newsletterForm">
+              <input type="email" id="newsletterEmail" placeholder="you@example.com" required />
+              <button type="submit" class="btn btn-lime btn-sm">Join</button>
+            </form>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 PulsePlate Demo Website. Placeholder data shown for preview.</span>
+          <span>Production stack: GitHub → Vercel → Supabase</span>
+        </div>
+      </div>
+    </footer>
+
+    <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal">
+        <div class="modal-head">
+          <h3 id="modalTitle">Modal</h3>
+          <button type="button" class="icon-close" id="modalCloseBtn" aria-label="Close modal">×</button>
+        </div>
+        <div id="modalBody"></div>
+      </div>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="data.js"></script>
+    <script src="site.js"></script>
+    <script>
+      (function () {
+        const PP = window.PulsePlate;
+        const { DATA } = PP;
+        PP.initChrome();
+
+        let unit = "metric";
+
+        function syncHeroAndBmrInputs() {
+          const p = PP.getState().profile;
+          const wVal = unit === "imperial" ? Math.round(p.weight * 2.20462 * 10) / 10 : p.weight;
+          const hVal = unit === "imperial" ? Math.round(p.height / 2.54 * 10) / 10 : p.height;
+          document.getElementById("bmrWeightLabel").textContent = unit === "imperial" ? "Weight (lbs)" : "Weight (kg)";
+          document.getElementById("bmrHeightLabel").textContent = unit === "imperial" ? "Height (inches)" : "Height (cm)";
+          document.getElementById("bmrWeight").value = wVal;
+          document.getElementById("bmrHeight").value = hVal;
+          document.getElementById("bmrAge").value = p.age;
+          document.getElementById("bmrSex").value = p.sex;
+          document.getElementById("bmrActivity").value = String(p.activity);
+          document.getElementById("bmrGoal").value = p.goal;
+          document.getElementById("bmrFormula").value = p.formula || "mifflin";
+          document.getElementById("bmrBodyFat").value = p.bodyFat || "";
+        }
+
+        function renderDynamic() {
+          const state = PP.getState();
+          const meta = PP.computeMetabolics(state.profile);
+          const dayTotals = PP.getDayTotals(state.selectedDay);
+          const totalBurn = state.workouts.reduce((s, w) => s + Number(w.kcal), 0);
+
+          // Hero Overlay Sync
+          document.getElementById("heroFloatBmr").textContent = `${meta.bmr.toLocaleString()} kcal/day`;
+          document.getElementById("heroGoalLabel").textContent = `${meta.goalCfg.label} Plan`;
+          document.getElementById("heroCalValue").textContent = dayTotals.kcal.toLocaleString();
+          document.getElementById("heroCalTarget").textContent = `of ${meta.kcal.toLocaleString()}`;
+          const calPct = Math.min(1, dayTotals.kcal / meta.kcal);
+          document.getElementById("heroCalRing").setAttribute("stroke-dashoffset", String((314.16 * (1 - calPct)).toFixed(2)));
+          document.getElementById("heroProteinText").textContent = `${dayTotals.protein} / ${meta.protein}g`;
+          document.getElementById("heroCarbsText").textContent = `${dayTotals.carbs} / ${meta.carbs}g`;
+          document.getElementById("heroProteinBar").style.width = `${Math.min(100, Math.round((dayTotals.protein / meta.protein) * 100))}%`;
+          document.getElementById("heroCarbsBar").style.width = `${Math.min(100, Math.round((dayTotals.carbs / meta.carbs) * 100))}%`;
+          document.getElementById("heroBurnValue").textContent = `${totalBurn} kcal burned`;
+
+          // BMR Result Panel
+          document.getElementById("bmrValue").textContent = meta.bmr.toLocaleString();
+          document.getElementById("bmrFormulaUsed").textContent = meta.formulaUsed;
+          document.getElementById("bmrTdeeValue").textContent = `${meta.tdee.toLocaleString()} kcal TDEE`;
+          const bmrShare = Math.round((meta.bmr / meta.tdee) * 100);
+          const actShare = Math.round((meta.activityBurn / meta.tdee) * 100);
+          const tefShare = Math.max(1, 100 - bmrShare - actShare);
+          document.getElementById("bmrSubtext").textContent = `Resting burn accounts for ~${bmrShare}% of your daily energy expenditure.`;
+          document.getElementById("bmrGoalKcal").textContent = `${meta.kcal.toLocaleString()} kcal`;
+          document.getElementById("bmrProtein").textContent = `${meta.protein} g`;
+          document.getElementById("bmrActivityBurn").textContent = `${meta.activityBurn.toLocaleString()} kcal`;
+          document.getElementById("bmrTef").textContent = `${meta.tef} kcal`;
+          document.getElementById("bmrLbmBadge").textContent = meta.lbm ? `Lean Mass: ${meta.lbm} kg` : "Tip: Add body fat % for Katch-McArdle";
+          document.getElementById("bmrBarBase").style.width = `${bmrShare}%`;
+          document.getElementById("bmrBarActivity").style.width = `${actShare}%`;
+          document.getElementById("bmrBarTef").style.width = `${tefShare}%`;
+          document.getElementById("bmrRingArc").setAttribute("stroke-dashoffset", String((314.16 * (1 - bmrShare / 100)).toFixed(2)));
+        }
+
+        // Unit toggle
+        document.querySelectorAll("[data-unit]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            unit = btn.dataset.unit;
+            document.querySelectorAll("[data-unit]").forEach((b) => b.classList.toggle("active", b === btn));
+            syncHeroAndBmrInputs();
+          });
+        });
+
+        // BMR inputs
+        ["bmrWeight", "bmrHeight", "bmrAge", "bmrSex", "bmrActivity", "bmrGoal", "bmrFormula", "bmrBodyFat"].forEach((id) => {
+          document.getElementById(id).addEventListener("input", () => {
+            const s = PP.getState();
+            const rawW = Number(document.getElementById("bmrWeight").value) || 76;
+            const rawH = Number(document.getElementById("bmrHeight").value) || 176;
+            const prevGoal = s.profile.goal;
+            s.profile = {
+              weight: unit === "imperial" ? Math.round((rawW / 2.20462) * 10) / 10 : rawW,
+              height: unit === "imperial" ? Math.round((rawH * 2.54) * 10) / 10 : rawH,
+              age: Math.max(14, Number(document.getElementById("bmrAge").value) || 28),
+              sex: document.getElementById("bmrSex").value,
+              activity: Number(document.getElementById("bmrActivity").value),
+              goal: document.getElementById("bmrGoal").value,
+              formula: document.getElementById("bmrFormula").value,
+              bodyFat: Number(document.getElementById("bmrBodyFat").value) || "",
+            };
+            if (s.profile.goal !== prevGoal) {
+              s.weekPlan = PP.buildDefaultWeekPlan(s.profile.goal);
+            }
+            PP.saveState();
+            renderDynamic();
+          });
+        });
+
+        document.getElementById("saveBmrSnapshotBtn").addEventListener("click", () => {
+          const s = PP.getState();
+          const meta = PP.computeMetabolics(s.profile);
+          if (!Array.isArray(s.bmrHistory)) s.bmrHistory = [];
+          s.bmrHistory.unshift({
+            id: `bmr_${Date.now()}`,
+            date: new Date().toLocaleDateString("en-US", { month: "short", day: "2-digit" }),
+            weight: Number(s.profile.weight).toFixed(1),
+            bmr: meta.bmr,
+            tdee: meta.tdee,
+            formula: meta.formulaUsed,
+          });
+          PP.saveState();
+          PP.showToast(`Saved BMR reading (${meta.bmr.toLocaleString()} kcal) to Tracker`);
+        });
+
+        // Product placement storefront
+        document.getElementById("productGrid").innerHTML = (DATA.products || [])
+          .map(
+            (prod, idx) => `
+            <article class="product-card reveal reveal-delay-${idx % 3}">
+              <div class="product-media">
+                <img src="${prod.image}" alt="${prod.name}" />
+                <span class="product-pill">${prod.tag}</span>
+              </div>
+              <div class="product-body">
+                <div>
+                  <div class="product-cat">${prod.category}</div>
+                  <h3>${prod.name}</h3>
+                  <p>${prod.desc}</p>
+                  <div class="product-pairing">${prod.pairing}</div>
+                </div>
+                <div class="product-foot">
+                  <div class="price-tag"><strong>$${prod.price}</strong><s>$${prod.compareAt}</s></div>
+                  <button type="button" class="btn btn-primary btn-sm" data-add-cart="${prod.id}">+ Add</button>
+                </div>
+              </div>
+            </article>`
+          )
+          .join("");
+
+        document.getElementById("programsGrid").innerHTML = DATA.programs
+          .map(
+            (p, idx) => `
+            <article class="program-card reveal reveal-delay-${idx % 3}">
+              <div>
+                <span class="program-badge">${p.badge}</span>
+                <h3>${p.title}</h3>
+                <p>${p.subtitle}</p>
+                <ul class="program-specs">
+                  <li><strong>Target:</strong> ${p.kcalRange}</li>
+                  <li><strong>Protein:</strong> ${p.protein}</li>
+                  <li><strong>Training:</strong> ${p.workouts}</li>
+                  <li><strong>Duration:</strong> ${p.duration}</li>
+                </ul>
+              </div>
+              <button type="button" class="btn btn-primary btn-block btn-sm" data-load-program="${p.id}">Open in Meal Builder →</button>
+            </article>`
+          )
+          .join("");
+
+        document.getElementById("quoteGrid").innerHTML = DATA.testimonials
+          .map(
+            (t, idx) => `<blockquote class="quote-card reveal reveal-delay-${idx}" style="margin:0"><div><span class="quote-result">${t.result}</span><p style="margin-top:14px">“${t.quote}”</p></div><footer><strong>${t.name}</strong><span>${t.role}</span></footer></blockquote>`
+          )
+          .join("");
+
+        document.getElementById("faqList").innerHTML = DATA.faqs
+          .map(
+            (f, i) => `<div class="faq-item ${i === 0 ? "open" : ""}"><button type="button" class="faq-q" aria-expanded="${i === 0 ? "true" : "false"}"><span>${f.q}</span><span class="faq-icon">${i === 0 ? "−" : "+"}</span></button><div class="faq-a">${f.a}</div></div>`
+          )
+          .join("");
+
+        document.addEventListener("click", (e) => {
+          const loadProg = e.target.closest("[data-load-program]");
+          if (loadProg) {
+            const s = PP.getState();
+            s.profile.goal = loadProg.dataset.loadProgram;
+            s.weekPlan = PP.buildDefaultWeekPlan(s.profile.goal);
+            PP.saveState();
+            window.location.href = "meal-plans.html";
+            return;
+          }
+          const faqBtn = e.target.closest(".faq-q");
+          if (faqBtn) {
+            const item = faqBtn.parentElement;
+            const open = item.classList.toggle("open");
+            faqBtn.setAttribute("aria-expanded", String(open));
+            faqBtn.querySelector(".faq-icon").textContent = open ? "−" : "+";
+          }
+        });
+
+        syncHeroAndBmrInputs();
+        renderDynamic();
+        PP.initReveal();
+      })();
+    </script>
+  </body>
+</html>
