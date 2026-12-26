@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Programs &amp; Pricing — PulsePlate Demo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="demo-strip">
+      <strong>Interactive Demo:</strong> Selecting any program loads it directly into your Meal Plan Builder. Checkout is simulated.
+    </div>
+
+    <header class="navbar">
+      <div class="container nav-inner">
+        <a href="index.html" class="brand" aria-label="PulsePlate Home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-7 4 14 3-7h4" /></svg>
+          </span>
+          PulsePlate
+        </a>
+        <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+          <a href="index.html">Home</a>
+          <a href="tracker.html">Tracker</a>
+          <a href="meal-plans.html">Meal Plans</a>
+          <a href="progress.html">Progress</a>
+          <a href="programs.html" class="active">Programs &amp; Pricing</a>
+          <a href="coach.html">Coach View</a>
+        </nav>
+        <div class="nav-actions">
+          <a href="login.html" class="btn btn-ghost btn-sm" id="navAuthBtn">Log In</a>
+          <a href="login.html" class="btn btn-primary btn-sm">Start Free</a>
+          <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu" aria-expanded="false">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-hero">
+        <div class="container page-hero-row">
+          <div>
+            <div class="breadcrumb"><a href="index.html">Home</a> / <span>Programs &amp; Pricing</span></div>
+            <h1>Programs &amp; Subscription Plans</h1>
+            <p>Pick a structured training + meal plan built for your goal, then compare Starter, Pro Member, and Coach / Studio memberships.</p>
+          </div>
+          <a href="meal-plans.html" class="btn btn-ghost btn-sm">Open Meal Plan Builder</a>
+        </div>
+      </section>
+
+      <section class="page-section">
+        <div class="container">
+          <div class="programs-grid" id="programsGrid"></div>
+        </div>
+      </section>
+
+      <section class="section section-alt" id="pricing">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-tag">Subscription Pricing</span>
+            <h2>Flexible plans for individuals &amp; coaches</h2>
+            <p>Toggle monthly vs. annual billing to preview savings. Production payments integrate with Stripe or Razorpay.</p>
+            <div class="billing-toggle" role="group" aria-label="Billing frequency">
+              <button type="button" class="active" data-billing="monthly">Monthly</button>
+              <button type="button" data-billing="annual">Annual <span class="save-chip">Save 25%</span></button>
+            </div>
+          </div>
+          <div class="pricing-grid" id="pricingGrid"></div>
+
+          <div class="card" style="margin-top:34px">
+            <div class="card-head"><h3>Feature Comparison Matrix</h3></div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th>Feature</th><th>Starter</th><th>Pro Member</th><th>Coach / Studio</th></tr>
+                </thead>
+                <tbody id="comparisonBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="faq">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-tag">FAQ</span>
+            <h2>Questions about plans &amp; billing</h2>
+          </div>
+          <div class="faq-list" id="faqList"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <a href="index.html" class="brand" style="color:#fff; margin-bottom:12px; display:inline-flex">
+              <span class="brand-mark" style="background:rgba(255,255,255,0.1)">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-7 4 14 3-7h4" /></svg>
+              </span>
+              PulsePlate
+            </a>
+            <p style="font-size:13.5px; color:rgba(255,255,255,0.65); max-width:290px">Interactive multi-page demo for a fitness tracker &amp; meal plan business.</p>
+          </div>
+          <div>
+            <h4>Workspace</h4>
+            <ul>
+              <li><a href="tracker.html">Fitness Tracker</a></li>
+              <li><a href="meal-plans.html">Meal Plan Builder</a></li>
+              <li><a href="progress.html">Progress &amp; Metrics</a></li>
+              <li><a href="coach.html">Coach View</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Explore</h4>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="programs.html">Programs &amp; Pricing</a></li>
+              <li><a href="login.html">Member Login</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Weekly Recipe Drops</h4>
+            <form class="newsletter-form" id="newsletterForm">
+              <input type="email" id="newsletterEmail" placeholder="you@example.com" required />
+              <button type="submit" class="btn btn-lime btn-sm">Join</button>
+            </form>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 PulsePlate Demo Website.</span>
+          <span>Production stack: GitHub → Vercel → Supabase</span>
+        </div>
+      </div>
+    </footer>
+
+    <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal">
+        <div class="modal-head">
+          <h3 id="modalTitle">Modal</h3>
+          <button type="button" class="icon-close" id="modalCloseBtn" aria-label="Close modal">×</button>
+        </div>
+        <div id="modalBody"></div>
+      </div>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="data.js"></script>
+    <script src="site.js"></script>
+    <script>
+      (function () {
+        const PP = window.PulsePlate;
+        const { DATA } = PP;
+        PP.initChrome();
+
+        document.getElementById("programsGrid").innerHTML = DATA.programs
+          .map(
+            (p) => `
+            <article class="program-card">
+              <div>
+                <span class="program-badge">${p.badge}</span>
+                <h3>${p.title}</h3>
+                <p>${p.subtitle}</p>
+                <ul class="program-specs">
+                  <li><strong>Target:</strong> ${p.kcalRange}</li>
+                  <li><strong>Protein:</strong> ${p.protein}</li>
+                  <li><strong>Training:</strong> ${p.workouts}</li>
+                  <li><strong>Duration:</strong> ${p.duration}</li>
+                </ul>
+              </div>
+              <button type="button" class="btn btn-primary btn-block btn-sm" data-load-program="${p.id}">Load in Meal Builder →</button>
+            </article>`
+          )
+          .join("");
+
+        document.getElementById("comparisonBody").innerHTML = (DATA.planComparison || [])
+          .map((r) => `<tr><td><strong>${r.feature}</strong></td><td>${r.starter}</td><td><strong>${r.pro}</strong></td><td>${r.coach}</td></tr>`)
+          .join("");
+
+        document.getElementById("faqList").innerHTML = DATA.faqs
+          .map(
+            (f, i) => `
+            <div class="faq-item ${i === 0 ? "open" : ""}">
+              <button type="button" class="faq-q" aria-expanded="${i === 0 ? "true" : "false"}">
+                <span>${f.q}</span><span class="faq-icon">${i === 0 ? "−" : "+"}</span>
+              </button>
+              <div class="faq-a">${f.a}</div>
+            </div>`
+          )
+          .join("");
+
+        function renderPricing() {
+          const billing = PP.getState().billing;
+          document.querySelectorAll("[data-billing]").forEach((b) => b.classList.toggle("active", b.dataset.billing === billing));
+          document.getElementById("pricingGrid").innerHTML = DATA.pricing
+            .map((plan) => {
+              const price = billing === "annual" ? plan.annual : plan.monthly;
+              const unit = price === 0 ? "forever" : billing === "annual" ? "/mo, billed yearly" : "/month";
+              return `
+                <article class="price-card ${plan.featured ? "featured" : ""}">
+                  <div>
+                    <span class="badge-type" style="${plan.featured ? "background:rgba(196,242,102,0.18);color:#c4f266" : ""}">${plan.featured ? "Most Popular" : plan.name}</span>
+                    <h3 style="margin-top:12px; font-size:22px">${plan.name}</h3>
+                    <div class="price-amount">$${price}<span> ${unit}</span></div>
+                    <p class="price-desc">${plan.desc}</p>
+                  </div>
+                  <ul class="price-features">${plan.features.map((f) => `<li>${f}</li>`).join("")}</ul>
+                  <button type="button" class="btn ${plan.featured ? "btn-lime" : "btn-primary"} btn-block" data-choose-plan="${plan.id}">${plan.cta}</button>
+                </article>`;
+            })
+            .join("");
+        }
+
+        document.addEventListener("click", (e) => {
+          const billBtn = e.target.closest("[data-billing]");
+          if (billBtn) {
+            PP.getState().billing = billBtn.dataset.billing;
+            PP.saveState();
+            renderPricing();
+            return;
+          }
+          const loadProg = e.target.closest("[data-load-program]");
+          if (loadProg) {
+            const s = PP.getState();
+            s.profile.goal = loadProg.dataset.loadProgram;
+            s.weekPlan = PP.buildDefaultWeekPlan(s.profile.goal);
+            PP.saveState();
+            window.location.href = "meal-plans.html";
+            return;
+          }
+          const choosePlan = e.target.closest("[data-choose-plan]");
+          if (choosePlan) {
+            const billing = PP.getState().billing;
+            const plan = DATA.pricing.find((p) => p.id === choosePlan.dataset.choosePlan);
+            const price = billing === "annual" ? plan.annual : plan.monthly;
+            PP.openModal(
+              `Demo Checkout — ${plan.name}`,
+              `<p style="font-size:14px; color:var(--ink-muted); margin-bottom:14px">Selected <strong>${plan.name}</strong> at <strong>$${price}/mo</strong> (${billing} billing). No charge happens in this demo.</p>
+              <ul class="price-features" style="margin-bottom:16px">${plan.features.map((f) => `<li>${f}</li>`).join("")}</ul>
+              <button type="button" class="btn btn-accent btn-block" id="simCheckoutBtn">Simulate Activation</button>`
+            );
+            document.getElementById("simCheckoutBtn").addEventListener("click", () => {
+              PP.closeModal();
+              PP.showToast(`Activated ${plan.name} (demo mode)`);
+            });
+            return;
+          }
+          const faqBtn = e.target.closest(".faq-q");
+          if (faqBtn) {
+            const item = faqBtn.parentElement;
+            const open = item.classList.toggle("open");
+            faqBtn.setAttribute("aria-expanded", String(open));
+            faqBtn.querySelector(".faq-icon").textContent = open ? "−" : "+";
+          }
+        });
+
+        renderPricing();
+      })();
+    </script>
+  </body>
+</html>
