@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign In — PulsePlate Demo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="demo-strip">
+      <strong>Auth Preview:</strong> Simulated sign-in flow. Production uses <strong>Supabase Auth</strong> (Email + Google OAuth).
+    </div>
+
+    <header class="navbar">
+      <div class="container nav-inner">
+        <a href="index.html" class="brand" aria-label="PulsePlate Home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-7 4 14 3-7h4" /></svg>
+          </span>
+          PulsePlate
+        </a>
+        <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+          <a href="index.html">Home</a>
+          <a href="tracker.html">Tracker</a>
+          <a href="meal-plans.html">Meal Plans</a>
+          <a href="progress.html">Progress</a>
+          <a href="programs.html">Programs &amp; Pricing</a>
+          <a href="coach.html">Coach View</a>
+        </nav>
+        <div class="nav-actions">
+          <a href="tracker.html" class="btn btn-primary btn-sm">Skip to Tracker</a>
+          <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu" aria-expanded="false">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="auth-page">
+      <div class="container auth-grid">
+        <section class="auth-card">
+          <div class="auth-switch" role="tablist">
+            <button type="button" class="active" data-auth-mode="login">Log In</button>
+            <button type="button" data-auth-mode="signup">Create Account</button>
+          </div>
+
+          <h1 style="font-size:28px; margin-bottom:6px" id="authHeading">Welcome back</h1>
+          <p style="font-size:14px; color:var(--ink-muted); margin-bottom:22px" id="authSub">Access your daily fitness tracker, macro targets, and 7-day meal menu.</p>
+
+          <form id="authForm" style="display:grid; gap:14px">
+            <div class="field" id="nameField" style="display:none">
+              <label for="authName">Full Name</label>
+              <input type="text" id="authName" placeholder="Alex Morgan" />
+            </div>
+            <div class="field">
+              <label for="authEmail">Email Address</label>
+              <input type="email" id="authEmail" value="demo@pulseplate.app" required />
+            </div>
+            <div class="field">
+              <label for="authPass">Password</label>
+              <input type="password" id="authPass" value="••••••••" required />
+            </div>
+            <div class="field" id="goalField" style="display:none">
+              <label for="authGoal">Primary Fitness Goal</label>
+              <select id="authGoal">
+                <option value="cut">Fat Loss</option>
+                <option value="maintain">Balanced</option>
+                <option value="bulk">Muscle Gain</option>
+                <option value="veg">High-Protein Veg</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block" id="authSubmitBtn">Log In to Demo Tracker</button>
+          </form>
+
+          <p style="font-size:12.5px; color:var(--ink-soft); margin-top:18px; text-align:center">
+            No real credentials are sent anywhere. Demo login simply stores your preview profile in your browser.
+          </p>
+        </section>
+
+        <aside class="auth-side">
+          <div>
+            <span class="hc-pill">Member + Coach Ready</span>
+            <h2 style="margin-top:16px">One workspace for training, meals &amp; check-ins.</h2>
+            <p>Everything in this demo mirrors the production app architecture backed by Supabase Auth &amp; Postgres 17 Row Level Security.</p>
+          </div>
+          <ul class="checklist-dark">
+            <li>Auto-calibrated calories &amp; protein via Mifflin-St Jeor</li>
+            <li>7-day meal plans with instant swaps &amp; grocery lists</li>
+            <li>Workout streak bars, water tracking &amp; PR logs</li>
+            <li>Role-based Coach View for managing client adherence</li>
+          </ul>
+          <div style="font-size:12.5px; color:rgba(255,255,255,0.58)">
+            Want to browse first? <a href="programs.html" style="color:var(--lime); font-weight:600">View Programs &amp; Pricing →</a>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="data.js"></script>
+    <script src="site.js"></script>
+    <script>
+      (function () {
+        const PP = window.PulsePlate;
+        PP.initChrome();
+        let mode = "login";
+
+        document.querySelectorAll("[data-auth-mode]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            mode = btn.dataset.authMode;
+            document.querySelectorAll("[data-auth-mode]").forEach((b) => b.classList.toggle("active", b === btn));
+            const isSignup = mode === "signup";
+            document.getElementById("nameField").style.display = isSignup ? "grid" : "none";
+            document.getElementById("goalField").style.display = isSignup ? "grid" : "none";
+            document.getElementById("authHeading").textContent = isSignup ? "Create your free account" : "Welcome back";
+            document.getElementById("authSub").textContent = isSignup
+              ? "Pick your starting goal to generate your personalized 7-day meal plan."
+              : "Access your daily fitness tracker, macro targets, and 7-day meal menu.";
+            document.getElementById("authSubmitBtn").textContent = isSignup ? "Create Account & Open Tracker" : "Log In to Demo Tracker";
+          });
+        });
+
+        document.getElementById("authForm").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const s = PP.getState();
+          const email = document.getElementById("authEmail").value.trim() || "demo@pulseplate.app";
+          const name = mode === "signup"
+            ? document.getElementById("authName").value.trim() || "Demo Member"
+            : email.split("@")[0].replace(/[._-]/g, " ");
+          s.user = { loggedIn: true, name, email };
+          if (mode === "signup") {
+            s.profile.goal = document.getElementById("authGoal").value;
+            s.weekPlan = PP.buildDefaultWeekPlan(s.profile.goal);
+          }
+          PP.saveState();
+          window.location.href = "tracker.html";
+        });
+      })();
+    </script>
+  </body>
+</html>
