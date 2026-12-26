@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fitness Tracker — PulsePlate Demo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="demo-strip">
+      <strong>Interactive Demo:</strong> Changes here sync live across Meal Plans, Progress, and Home using your browser's local storage.
+    </div>
+
+    <header class="navbar">
+      <div class="container nav-inner">
+        <a href="index.html" class="brand" aria-label="PulsePlate Home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-7 4 14 3-7h4" /></svg>
+          </span>
+          PulsePlate
+        </a>
+        <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+          <a href="index.html">Home</a>
+          <a href="tracker.html" class="active">Tracker</a>
+          <a href="meal-plans.html">Meal Plans</a>
+          <a href="progress.html">Progress</a>
+          <a href="programs.html">Programs &amp; Pricing</a>
+          <a href="coach.html">Coach View</a>
+        </nav>
+        <div class="nav-actions">
+          <a href="login.html" class="btn btn-ghost btn-sm" id="navAuthBtn">Log In</a>
+          <a href="meal-plans.html" class="btn btn-primary btn-sm">Today's Meals</a>
+          <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu" aria-expanded="false">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-hero">
+        <div class="container page-hero-row">
+          <div>
+            <div class="breadcrumb"><a href="index.html">Home</a> / <span>Fitness Tracker</span></div>
+            <h1>Daily Fitness Tracker</h1>
+            <p>Log workouts, track hydration, and adjust your Mifflin-St Jeor calorie &amp; macro targets. Everything updates your meal plans automatically.</p>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap">
+            <a href="meal-plans.html" class="btn btn-ghost btn-sm">Open Meal Plan Builder</a>
+            <button type="button" class="btn btn-ghost btn-sm" id="resetDemoBtn">Reset Demo Data</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-section">
+        <div class="container">
+          <div class="kpi-grid">
+            <div class="kpi-box">
+              <small>Planned Intake</small>
+              <strong id="dashIntake">1,550 kcal</strong>
+              <span id="dashRemaining">450 kcal left</span>
+            </div>
+            <div class="kpi-box">
+              <small>Active Burn</small>
+              <strong id="dashBurn">480 kcal</strong>
+              <span id="dashMinutes">73 active min</span>
+            </div>
+            <div class="kpi-box">
+              <small>Daily Protein</small>
+              <strong id="dashProtein">125 g</strong>
+              <span id="dashProteinTarget">Target: 175 g</span>
+            </div>
+            <div class="kpi-box">
+              <small>Hydration</small>
+              <strong id="dashWater">2,000 ml</strong>
+              <span id="dashWaterTarget">Target: 3,000 ml</span>
+            </div>
+          </div>
+
+          <div class="dash-grid">
+            <div style="display:grid; gap:20px">
+              <div class="card">
+                <div class="card-head">
+                  <h3>Daily Macro Breakdown</h3>
+                  <span class="badge-type" id="macroGoalBadge">Fat Loss</span>
+                </div>
+                <div style="display:grid; gap:14px">
+                  <div>
+                    <div style="display:flex; justify-content:space-between; font-size:13.5px; margin-bottom:6px">
+                      <span><strong>Protein</strong></span>
+                      <span id="trkProteinText">125 / 175g</span>
+                    </div>
+                    <div class="bar-track" style="background:var(--surface-alt); height:10px">
+                      <div class="bar-fill" id="trkProteinBar" style="width:71%; background:#10b981"></div>
+                    </div>
+                  </div>
+                  <div>
+                    <div style="display:flex; justify-content:space-between; font-size:13.5px; margin-bottom:6px">
+                      <span><strong>Carbohydrates</strong></span>
+                      <span id="trkCarbsText">147 / 175g</span>
+                    </div>
+                    <div class="bar-track" style="background:var(--surface-alt); height:10px">
+                      <div class="bar-fill" id="trkCarbsBar" style="width:84%; background:#f59e0b"></div>
+                    </div>
+                  </div>
+                  <div>
+                    <div style="display:flex; justify-content:space-between; font-size:13.5px; margin-bottom:6px">
+                      <span><strong>Healthy Fats</strong></span>
+                      <span id="trkFatText">45 / 67g</span>
+                    </div>
+                    <div class="bar-track" style="background:var(--surface-alt); height:10px">
+                      <div class="bar-fill" id="trkFatBar" style="width:67%; background:#0ea5e9"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-head">
+                  <h3>Weekly Activity Streak</h3>
+                  <span class="badge-type">Active kcal / day</span>
+                </div>
+                <div class="week-bars" id="weeklyBars"></div>
+              </div>
+
+              <div class="card">
+                <div class="card-head">
+                  <h3>Today's Workout Log</h3>
+                  <span id="workoutTotalBadge" class="badge-type">2 sessions</span>
+                </div>
+                <form id="workoutForm" class="workout-form">
+                  <div class="field">
+                    <label for="workoutPreset">Workout Preset</label>
+                    <select id="workoutPreset"></select>
+                  </div>
+                  <div class="field">
+                    <label for="workoutMin">Minutes</label>
+                    <input type="number" id="workoutMin" min="5" max="180" value="48" />
+                  </div>
+                  <div class="field">
+                    <label for="workoutKcal">kcal</label>
+                    <input type="number" id="workoutKcal" min="20" max="1800" value="340" />
+                  </div>
+                  <button type="submit" class="btn btn-accent btn-sm" style="height:39px">+ Log</button>
+                </form>
+
+                <form id="customWorkoutForm" class="workout-form" style="margin-top:10px">
+                  <div class="field">
+                    <label for="customWorkoutName">Or Add Custom Session</label>
+                    <input type="text" id="customWorkoutName" placeholder="e.g. Evening Badminton" required />
+                  </div>
+                  <div class="field">
+                    <label for="customWorkoutType">Type</label>
+                    <select id="customWorkoutType">
+                      <option>Strength</option>
+                      <option>Cardio</option>
+                      <option>HIIT</option>
+                      <option>Sports</option>
+                      <option>Recovery</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="customWorkoutKcal">kcal</label>
+                    <input type="number" id="customWorkoutKcal" min="20" max="1800" value="260" required />
+                  </div>
+                  <button type="submit" class="btn btn-ghost btn-sm" style="height:39px">+ Custom</button>
+                </form>
+
+                <div class="workout-list" id="workoutList"></div>
+              </div>
+            </div>
+
+            <div style="display:grid; gap:20px; align-content:start">
+              <div class="card">
+                <div class="card-head">
+                  <h3>Hydration Tracker</h3>
+                  <strong id="waterLabel" style="color:#0284c7">2.0 L / 3.0 L</strong>
+                </div>
+                <div class="water-meter">
+                  <div class="water-fill" id="waterFill" style="width:67%"></div>
+                </div>
+                <div class="water-controls">
+                  <button type="button" class="btn btn-ghost btn-sm" id="waterMinusBtn">− 250 ml</button>
+                  <button type="button" class="btn btn-primary btn-sm" id="waterPlusBtn">+ 250 ml</button>
+                  <button type="button" class="btn btn-ghost btn-sm" id="waterBigBtn">+ 500 ml</button>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-head">
+                  <h3>Live Macro Target Calculator</h3>
+                  <span class="badge-type">Mifflin-St Jeor</span>
+                </div>
+                <div class="calc-grid">
+                  <div class="field"><label for="calcWeight">Weight (kg)</label><input type="number" id="calcWeight" min="35" max="200" /></div>
+                  <div class="field"><label for="calcHeight">Height (cm)</label><input type="number" id="calcHeight" min="130" max="230" /></div>
+                  <div class="field"><label for="calcAge">Age</label><input type="number" id="calcAge" min="14" max="90" /></div>
+                  <div class="field">
+                    <label for="calcSex">Sex</label>
+                    <select id="calcSex"><option value="male">Male</option><option value="female">Female</option></select>
+                  </div>
+                  <div class="field">
+                    <label for="calcActivity">Activity Level</label>
+                    <select id="calcActivity">
+                      <option value="1.2">Sedentary</option>
+                      <option value="1.375">Light (1–3x/wk)</option>
+                      <option value="1.55">Moderate (3–5x/wk)</option>
+                      <option value="1.725">High (6–7x/wk)</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="calcGoal">Primary Goal</label>
+                    <select id="calcGoal">
+                      <option value="cut">Fat Loss</option>
+                      <option value="maintain">Balanced</option>
+                      <option value="bulk">Muscle Gain</option>
+                      <option value="veg">High-Protein Veg</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="calcFormula">BMR Formula</label>
+                    <select id="calcFormula">
+                      <option value="mifflin">Mifflin-St Jeor</option>
+                      <option value="katch">Katch-McArdle</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="calcBodyFat">Body Fat %</label>
+                    <input type="number" id="calcBodyFat" step="0.1" min="4" max="55" placeholder="18.9" />
+                  </div>
+                </div>
+                <div class="calc-result">
+                  <div class="calc-result-top">
+                    <span>Daily Target</span>
+                    <strong id="calcTargetKcal">2,000 kcal</strong>
+                  </div>
+                  <div style="display:flex; justify-content:space-between; font-size:12px; color:rgba(255,255,255,0.72); margin-bottom:10px">
+                    <span>BMR: <strong style="color:#fff" id="calcBmrVal">1,753</strong> kcal</span>
+                    <span>TDEE: <strong style="color:#fff" id="calcTdeeVal">2,717</strong> kcal</span>
+                  </div>
+                  <div class="macro-chips">
+                    <div class="macro-chip"><small>Protein</small><strong id="calcProtein" style="color:#6ee7b7">175g</strong></div>
+                    <div class="macro-chip"><small>Carbs</small><strong id="calcCarbs" style="color:#fcd34d">175g</strong></div>
+                    <div class="macro-chip"><small>Fats</small><strong id="calcFat" style="color:#7dd3fc">67g</strong></div>
+                  </div>
+                </div>
+                <button type="button" class="btn btn-primary btn-block btn-sm" id="saveBmrBtn" style="margin-top:12px">Save BMR Snapshot</button>
+                <p style="font-size:12px; color:var(--ink-muted); margin-top:10px">
+                  Changing your goal automatically refreshes your 7-day plan on the <a href="meal-plans.html" style="color:var(--accent-dark); font-weight:600">Meal Plans</a> page.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" id="bmr-history" style="margin-top:22px">
+            <div class="card-head">
+              <h3>BMR &amp; TDEE Tracking History</h3>
+              <span class="badge-type" id="bmrCountBadge">3 readings</span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Date</th><th>Weight</th><th>BMR (Resting)</th><th>TDEE (Total)</th><th>Formula</th></tr></thead>
+                <tbody id="bmrHistoryBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <a href="index.html" class="brand" style="color:#fff; margin-bottom:12px; display:inline-flex">
+              <span class="brand-mark" style="background:rgba(255,255,255,0.1)">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-7 4 14 3-7h4" /></svg>
+              </span>
+              PulsePlate
+            </a>
+            <p style="font-size:13.5px; color:rgba(255,255,255,0.65); max-width:290px">Interactive multi-page demo for a fitness tracker &amp; meal plan business.</p>
+          </div>
+          <div>
+            <h4>Workspace</h4>
+            <ul>
+              <li><a href="tracker.html">Fitness Tracker</a></li>
+              <li><a href="meal-plans.html">Meal Plan Builder</a></li>
+              <li><a href="progress.html">Progress &amp; Metrics</a></li>
+              <li><a href="coach.html">Coach View</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Explore</h4>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="programs.html">Programs &amp; Pricing</a></li>
+              <li><a href="login.html">Member Login</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Weekly Recipe Drops</h4>
+            <form class="newsletter-form" id="newsletterForm">
+              <input type="email" id="newsletterEmail" placeholder="you@example.com" required />
+              <button type="submit" class="btn btn-lime btn-sm">Join</button>
+            </form>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 PulsePlate Demo Website.</span>
+          <span>Production stack: GitHub → Vercel → Supabase</span>
+        </div>
+      </div>
+    </footer>
+
+    <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal">
+        <div class="modal-head">
+          <h3 id="modalTitle">Modal</h3>
+          <button type="button" class="icon-close" id="modalCloseBtn" aria-label="Close modal">×</button>
+        </div>
+        <div id="modalBody"></div>
+      </div>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="data.js"></script>
+    <script src="site.js"></script>
+    <script>
+      (function () {
+        const PP = window.PulsePlate;
+        const { DATA } = PP;
+        PP.initChrome();
+
+        const presetSel = document.getElementById("workoutPreset");
+        presetSel.innerHTML = DATA.workoutPresets.map((w, i) => `<option value="${i}">${w.name} (${w.type})</option>`).join("");
+        presetSel.addEventListener("change", () => {
+          const p = DATA.workoutPresets[Number(presetSel.value)];
+          document.getElementById("workoutMin").value = p.duration;
+          document.getElementById("workoutKcal").value = p.kcal;
+        });
+
+        function syncCalcInputs() {
+          const p = PP.getState().profile;
+          document.getElementById("calcWeight").value = p.weight;
+          document.getElementById("calcHeight").value = p.height;
+          document.getElementById("calcAge").value = p.age;
+          document.getElementById("calcSex").value = p.sex;
+          document.getElementById("calcActivity").value = String(p.activity);
+          document.getElementById("calcGoal").value = p.goal;
+          document.getElementById("calcFormula").value = p.formula || "mifflin";
+          document.getElementById("calcBodyFat").value = p.bodyFat || "";
+        }
+
+        function render() {
+          const state = PP.getState();
+          const targets = PP.computeTargets(state.profile);
+          const dayTotals = PP.getDayTotals(state.selectedDay);
+          const totalBurn = state.workouts.reduce((s, w) => s + Number(w.kcal), 0);
+          const totalMin = state.workouts.reduce((s, w) => s + Number(w.duration), 0);
+          const diff = targets.kcal - dayTotals.kcal;
+
+          document.getElementById("dashIntake").textContent = `${dayTotals.kcal.toLocaleString()} kcal`;
+          document.getElementById("dashRemaining").textContent = diff >= 0 ? `${diff.toLocaleString()} kcal left` : `${Math.abs(diff).toLocaleString()} kcal over`;
+          document.getElementById("dashBurn").textContent = `${totalBurn} kcal`;
+          document.getElementById("dashMinutes").textContent = `${totalMin} active min`;
+          document.getElementById("dashProtein").textContent = `${dayTotals.protein} g`;
+          document.getElementById("dashProteinTarget").textContent = `Target: ${targets.protein} g`;
+          document.getElementById("dashWater").textContent = `${state.waterMl.toLocaleString()} ml`;
+          document.getElementById("dashWaterTarget").textContent = `Target: ${targets.waterMl.toLocaleString()} ml`;
+
+          document.getElementById("macroGoalBadge").textContent = targets.goalCfg.label;
+          document.getElementById("trkProteinText").textContent = `${dayTotals.protein} / ${targets.protein}g`;
+          document.getElementById("trkCarbsText").textContent = `${dayTotals.carbs} / ${targets.carbs}g`;
+          document.getElementById("trkFatText").textContent = `${dayTotals.fat} / ${targets.fat}g`;
+          document.getElementById("trkProteinBar").style.width = `${Math.min(100, Math.round((dayTotals.protein / targets.protein) * 100))}%`;
+          document.getElementById("trkCarbsBar").style.width = `${Math.min(100, Math.round((dayTotals.carbs / targets.carbs) * 100))}%`;
+          document.getElementById("trkFatBar").style.width = `${Math.min(100, Math.round((dayTotals.fat / targets.fat) * 100))}%`;
+
+          document.getElementById("waterLabel").textContent = `${(state.waterMl / 1000).toFixed(2).replace(/0$/, "")} L / ${(targets.waterMl / 1000).toFixed(1)} L`;
+          document.getElementById("waterFill").style.width = `${Math.min(100, Math.round((state.waterMl / targets.waterMl) * 100))}%`;
+
+          document.getElementById("calcTargetKcal").textContent = `${targets.kcal.toLocaleString()} kcal`;
+          document.getElementById("calcBmrVal").textContent = targets.bmr.toLocaleString();
+          document.getElementById("calcTdeeVal").textContent = targets.tdee.toLocaleString();
+          document.getElementById("calcProtein").textContent = `${targets.protein}g`;
+          document.getElementById("calcCarbs").textContent = `${targets.carbs}g`;
+          document.getElementById("calcFat").textContent = `${targets.fat}g`;
+
+          const bmrHist = state.bmrHistory || [];
+          document.getElementById("bmrCountBadge").textContent = `${bmrHist.length} reading${bmrHist.length === 1 ? "" : "s"}`;
+          document.getElementById("bmrHistoryBody").innerHTML = bmrHist.length
+            ? bmrHist
+                .map(
+                  (r) => `<tr><td><strong>${r.date}</strong></td><td>${r.weight} kg</td><td><strong>${Number(r.bmr).toLocaleString()} kcal</strong></td><td>${Number(r.tdee).toLocaleString()} kcal</td><td><span class="badge-type">${r.formula}</span></td></tr>`
+                )
+                .join("")
+            : `<tr><td colspan="5" style="color:var(--ink-muted)">No BMR snapshots saved yet.</td></tr>`;
+
+          // Weekly bars
+          const items = DATA.weeklyActivity.map((item, idx) =>
+            idx === 5 ? { ...item, activeKcal: Math.max(item.activeKcal, totalBurn), hitGoal: totalBurn >= 300 || item.hitGoal } : item
+          );
+          const maxVal = Math.max(...items.map((x) => x.activeKcal), 600);
+          document.getElementById("weeklyBars").innerHTML = items
+            .map((item) => {
+              const pct = Math.max(12, Math.round((item.activeKcal / maxVal) * 100));
+              return `<div class="bar-col"><span class="val">${item.activeKcal}</span><div class="pill-bar ${item.hitGoal ? "hit" : ""}" style="height:${pct}%"></div><span class="day">${item.day}</span></div>`;
+            })
+            .join("");
+
+          // Workout list
+          document.getElementById("workoutTotalBadge").textContent = `${state.workouts.length} session${state.workouts.length === 1 ? "" : "s"}`;
+          document.getElementById("workoutList").innerHTML = state.workouts.length
+            ? state.workouts
+                .map(
+                  (w) => `
+                <div class="workout-item">
+                  <div><strong>${w.name}</strong><small>${w.duration} min • ${w.kcal} kcal burned • ${w.time}</small></div>
+                  <div style="display:flex; align-items:center; gap:8px">
+                    <span class="badge-type">${w.type}</span>
+                    <button type="button" class="btn btn-ghost btn-sm" style="padding:4px 10px" data-remove-workout="${w.id}" aria-label="Remove ${w.name}">×</button>
+                  </div>
+                </div>`
+                )
+                .join("")
+            : `<p style="font-size:13px; color:var(--ink-muted)">No sessions logged yet today.</p>`;
+        }
+
+        document.getElementById("workoutForm").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const state = PP.getState();
+          const preset = DATA.workoutPresets[Number(presetSel.value)];
+          const duration = Math.max(5, Number(document.getElementById("workoutMin").value) || preset.duration);
+          const kcal = Math.max(20, Number(document.getElementById("workoutKcal").value) || preset.kcal);
+          state.workouts.unshift({
+            id: `w_${Date.now()}`,
+            name: preset.name,
+            type: preset.type,
+            duration,
+            kcal,
+            time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+          });
+          PP.saveState();
+          render();
+          PP.showToast(`Logged ${preset.name} (+${kcal} kcal)`);
+        });
+
+        document.getElementById("customWorkoutForm").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const state = PP.getState();
+          const name = document.getElementById("customWorkoutName").value.trim();
+          const type = document.getElementById("customWorkoutType").value;
+          const kcal = Math.max(20, Number(document.getElementById("customWorkoutKcal").value) || 200);
+          if (!name) return;
+          state.workouts.unshift({
+            id: `w_${Date.now()}`,
+            name,
+            type,
+            duration: 35,
+            kcal,
+            time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+          });
+          document.getElementById("customWorkoutName").value = "";
+          PP.saveState();
+          render();
+          PP.showToast(`Logged ${name}`);
+        });
+
+        document.addEventListener("click", (e) => {
+          const rm = e.target.closest("[data-remove-workout]");
+          if (rm) {
+            const state = PP.getState();
+            state.workouts = state.workouts.filter((w) => w.id !== rm.dataset.removeWorkout);
+            PP.saveState();
+            render();
+          }
+        });
+
+        document.getElementById("waterMinusBtn").addEventListener("click", () => {
+          const s = PP.getState();
+          s.waterMl = Math.max(0, s.waterMl - 250);
+          PP.saveState();
+          render();
+        });
+        document.getElementById("waterPlusBtn").addEventListener("click", () => {
+          const s = PP.getState();
+          s.waterMl = Math.min(6000, s.waterMl + 250);
+          PP.saveState();
+          render();
+          PP.showToast("+250 ml water logged");
+        });
+        document.getElementById("waterBigBtn").addEventListener("click", () => {
+          const s = PP.getState();
+          s.waterMl = Math.min(6000, s.waterMl + 500);
+          PP.saveState();
+          render();
+          PP.showToast("+500 ml bottle logged");
+        });
+
+        ["calcWeight", "calcHeight", "calcAge", "calcSex", "calcActivity", "calcGoal", "calcFormula", "calcBodyFat"].forEach((id) => {
+          document.getElementById(id).addEventListener("input", () => {
+            const s = PP.getState();
+            const prevGoal = s.profile.goal;
+            s.profile = {
+              weight: Math.max(35, Number(document.getElementById("calcWeight").value) || 76),
+              height: Math.max(130, Number(document.getElementById("calcHeight").value) || 176),
+              age: Math.max(14, Number(document.getElementById("calcAge").value) || 28),
+              sex: document.getElementById("calcSex").value,
+              activity: Number(document.getElementById("calcActivity").value),
+              goal: document.getElementById("calcGoal").value,
+              formula: document.getElementById("calcFormula").value,
+              bodyFat: Number(document.getElementById("calcBodyFat").value) || "",
+            };
+            if (s.profile.goal !== prevGoal) {
+              s.weekPlan = PP.buildDefaultWeekPlan(s.profile.goal);
+            }
+            PP.saveState();
+            render();
+          });
+        });
+
+        document.getElementById("saveBmrBtn").addEventListener("click", () => {
+          const s = PP.getState();
+          const meta = PP.computeMetabolics(s.profile);
+          if (!Array.isArray(s.bmrHistory)) s.bmrHistory = [];
+          s.bmrHistory.unshift({
+            id: `bmr_${Date.now()}`,
+            date: new Date().toLocaleDateString("en-US", { month: "short", day: "2-digit" }),
+            weight: Number(s.profile.weight).toFixed(1),
+            bmr: meta.bmr,
+            tdee: meta.tdee,
+            formula: meta.formulaUsed,
+          });
+          PP.saveState();
+          render();
+          PP.showToast(`Saved BMR reading (${meta.bmr.toLocaleString()} kcal)`);
+        });
+
+        document.getElementById("resetDemoBtn").addEventListener("click", () => {
+          PP.resetState();
+          syncCalcInputs();
+          render();
+          PP.showToast("Demo data reset to defaults");
+        });
+
+        syncCalcInputs();
+        render();
+      })();
+    </script>
+  </body>
+</html>
