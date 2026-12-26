@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Coach View — PulsePlate Demo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="demo-strip">
+      <strong>Coach Portal Demo:</strong> Filter clients, inspect weekly notes, add new demo clients, and trigger check-in nudges.
+    </div>
+
+    <header class="navbar">
+      <div class="container nav-inner">
+        <a href="index.html" class="brand" aria-label="PulsePlate Home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-7 4 14 3-7h4" /></svg>
+          </span>
+          PulsePlate
+        </a>
+        <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+          <a href="index.html">Home</a>
+          <a href="tracker.html">Tracker</a>
+          <a href="meal-plans.html">Meal Plans</a>
+          <a href="progress.html">Progress</a>
+          <a href="programs.html">Programs &amp; Pricing</a>
+          <a href="coach.html" class="active">Coach View</a>
+        </nav>
+        <div class="nav-actions">
+          <a href="login.html" class="btn btn-ghost btn-sm" id="navAuthBtn">Log In</a>
+          <button type="button" class="btn btn-primary btn-sm" id="addClientBtn">+ Add Client</button>
+          <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu" aria-expanded="false">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-hero">
+        <div class="container page-hero-row">
+          <div>
+            <div class="breadcrumb"><a href="index.html">Home</a> / <span>Coach View</span></div>
+            <h1>Coach &amp; Studio Dashboard</h1>
+            <p>Monitor client adherence, identify missed check-ins early, and manage nutrition coaching notes in one workspace.</p>
+          </div>
+          <button type="button" class="btn btn-accent btn-sm" id="remindAllBtn">Send Weekly Check-In Nudge</button>
+        </div>
+      </section>
+
+      <section class="page-section">
+        <div class="container">
+          <div class="kpi-grid">
+            <div class="kpi-box"><small>Active Clients</small><strong id="coachTotalClients">5</strong><span>Demo roster</span></div>
+            <div class="kpi-box"><small>Avg. Adherence</small><strong id="coachAvgAdherence">87.2%</strong><span>Target ≥ 85%</span></div>
+            <div class="kpi-box"><small>Check-Ins Needed</small><strong id="coachPendingCount">1</strong><span style="color:#b45309">Follow-up queued</span></div>
+            <div class="kpi-box"><small>Projected MRR</small><strong id="coachMrr">$245</strong><span>At $49/client demo</span></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>Client Roster &amp; Adherence</h3>
+            </div>
+            <div class="filter-bar">
+              <input type="search" id="clientSearch" placeholder="Search client name or goal..." />
+              <select id="clientStatusFilter" aria-label="Filter by status">
+                <option value="all">All Statuses</option>
+                <option value="Crushing It">Crushing It</option>
+                <option value="On Track">On Track</option>
+                <option value="Check In">Needs Check In</option>
+              </select>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th>Client</th><th>Goal</th><th>Adherence</th><th>Streak</th><th>Last Check-In</th><th>Status</th><th>Action</th></tr>
+                </thead>
+                <tbody id="coachTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <a href="index.html" class="brand" style="color:#fff; margin-bottom:12px; display:inline-flex">
+              <span class="brand-mark" style="background:rgba(255,255,255,0.1)">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-7 4 14 3-7h4" /></svg>
+              </span>
+              PulsePlate
+            </a>
+            <p style="font-size:13.5px; color:rgba(255,255,255,0.65); max-width:290px">Interactive multi-page demo for a fitness tracker &amp; meal plan business.</p>
+          </div>
+          <div>
+            <h4>Workspace</h4>
+            <ul>
+              <li><a href="tracker.html">Fitness Tracker</a></li>
+              <li><a href="meal-plans.html">Meal Plan Builder</a></li>
+              <li><a href="progress.html">Progress &amp; Metrics</a></li>
+              <li><a href="coach.html">Coach View</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Explore</h4>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="programs.html">Programs &amp; Pricing</a></li>
+              <li><a href="login.html">Member Login</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Weekly Recipe Drops</h4>
+            <form class="newsletter-form" id="newsletterForm">
+              <input type="email" id="newsletterEmail" placeholder="you@example.com" required />
+              <button type="submit" class="btn btn-lime btn-sm">Join</button>
+            </form>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 PulsePlate Demo Website.</span>
+          <span>Production stack: GitHub → Vercel → Supabase</span>
+        </div>
+      </div>
+    </footer>
+
+    <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal">
+        <div class="modal-head">
+          <h3 id="modalTitle">Modal</h3>
+          <button type="button" class="icon-close" id="modalCloseBtn" aria-label="Close modal">×</button>
+        </div>
+        <div id="modalBody"></div>
+      </div>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="data.js"></script>
+    <script src="site.js"></script>
+    <script>
+      (function () {
+        const PP = window.PulsePlate;
+        PP.initChrome();
+
+        function render() {
+          const all = PP.getState().clients;
+          const q = document.getElementById("clientSearch").value.trim().toLowerCase();
+          const st = document.getElementById("clientStatusFilter").value;
+
+          const filtered = all.filter((c) => {
+            const matchQ = !q || c.name.toLowerCase().includes(q) || c.goal.toLowerCase().includes(q);
+            const matchS = st === "all" || c.status === st;
+            return matchQ && matchS;
+          });
+
+          const avg = all.length ? (all.reduce((s, c) => s + Number(c.adherence), 0) / all.length).toFixed(1) : "0";
+          const pending = all.filter((c) => c.status === "Check In").length;
+
+          document.getElementById("coachTotalClients").textContent = all.length;
+          document.getElementById("coachAvgAdherence").textContent = `${avg}%`;
+          document.getElementById("coachPendingCount").textContent = pending;
+          document.getElementById("coachMrr").textContent = `$${(all.length * 49).toLocaleString()}`;
+
+          document.getElementById("coachTableBody").innerHTML = filtered.length
+            ? filtered
+                .map(
+                  (c) => `
+                <tr>
+                  <td><strong>${c.name}</strong></td>
+                  <td>${c.goal}</td>
+                  <td><strong>${c.adherence}%</strong></td>
+                  <td>${c.streak} days</td>
+                  <td>${c.lastCheckIn}</td>
+                  <td><span class="status-pill ${c.status === "Check In" ? "warn" : ""}">${c.status}</span></td>
+                  <td><button type="button" class="btn btn-ghost btn-sm" data-view-client="${c.id}">Notes</button></td>
+                </tr>`
+                )
+                .join("")
+            : `<tr><td colspan="7" style="color:var(--ink-muted)">No clients match your filter.</td></tr>`;
+        }
+
+        document.getElementById("clientSearch").addEventListener("input", render);
+        document.getElementById("clientStatusFilter").addEventListener("change", render);
+
+        document.getElementById("remindAllBtn").addEventListener("click", () => {
+          const pending = PP.getState().clients.filter((c) => c.status === "Check In").length;
+          PP.showToast(`Demo: Check-in nudge queued for ${pending} client${pending === 1 ? "" : "s"}`);
+        });
+
+        document.getElementById("addClientBtn").addEventListener("click", () => {
+          PP.openModal(
+            "Add Demo Client",
+            `<form id="addClientForm" style="display:grid; gap:12px">
+              <div class="field"><label>Client Name</label><input type="text" id="newClientName" placeholder="e.g. Priya Sharma" required /></div>
+              <div class="field"><label>Program Goal</label><select id="newClientGoal"><option>Fat Loss</option><option>Muscle Gain</option><option>High-Protein Veg</option><option>Balanced</option></select></div>
+              <div class="field"><label>Starting Weight</label><input type="text" id="newClientWeight" placeholder="e.g. 66.5 kg" value="68.0 kg" /></div>
+              <div class="field"><label>Coach Note</label><input type="text" id="newClientNote" placeholder="Initial plan focus" value="Focus on protein target & 8k steps/day." /></div>
+              <button type="submit" class="btn btn-accent btn-block">Add Client to Roster</button>
+            </form>`
+          );
+          document.getElementById("addClientForm").addEventListener("submit", (e) => {
+            e.preventDefault();
+            PP.getState().clients.unshift({
+              id: `c_${Date.now()}`,
+              name: document.getElementById("newClientName").value.trim(),
+              goal: document.getElementById("newClientGoal").value,
+              adherence: 90,
+              streak: 1,
+              lastCheckIn: "Just now",
+              status: "On Track",
+              weight: document.getElementById("newClientWeight").value.trim(),
+              note: document.getElementById("newClientNote").value.trim(),
+            });
+            PP.saveState();
+            PP.closeModal();
+            render();
+            PP.showToast("New demo client added");
+          });
+        });
+
+        document.addEventListener("click", (e) => {
+          const viewBtn = e.target.closest("[data-view-client]");
+          if (!viewBtn) return;
+          const client = PP.getState().clients.find((c) => c.id === viewBtn.dataset.viewClient);
+          if (!client) return;
+          PP.openModal(
+            client.name,
+            `<div style="display:grid; gap:10px; font-size:14px">
+              <div class="grocery-item"><span>Goal</span><strong>${client.goal}</strong></div>
+              <div class="grocery-item"><span>Current Weight</span><strong>${client.weight || "—"}</strong></div>
+              <div class="grocery-item"><span>Adherence</span><strong>${client.adherence}% (${client.streak}d streak)</strong></div>
+              <div class="field" style="margin-top:6px"><label>Coaching Note</label><input type="text" id="editClientNote" value="${client.note || ""}" /></div>
+              <button type="button" class="btn btn-primary btn-block" id="saveClientNoteBtn">Save Note</button>
+            </div>`
+          );
+          document.getElementById("saveClientNoteBtn").addEventListener("click", () => {
+            client.note = document.getElementById("editClientNote").value.trim();
+            PP.saveState();
+            PP.closeModal();
+            PP.showToast(`Updated note for ${client.name}`);
+          });
+        });
+
+        render();
+      })();
+    </script>
+  </body>
+</html>
